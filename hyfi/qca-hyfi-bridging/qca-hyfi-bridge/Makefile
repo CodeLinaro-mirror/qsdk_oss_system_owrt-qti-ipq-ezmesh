@@ -47,6 +47,8 @@ ifneq ($(CONFIG_PACKAGE_kmod-emesh-sp),)
     QCAHYFI_BRIDGE_MAKE_OPTS += HYFI_BRIDGE_EMESH_ENABLE=1
 endif
 
+QCAHYFI_BRIDGE_MAKE_OPTS += CONFIG_DISABLE_APS_HOOKS=y
+
 QCAHYBRID_MODULE_LIST:=$(PKG_BUILD_DIR)/hyfi-bridging.ko
 
 define KernelPackage/qca-hyfi-bridge
@@ -102,6 +104,7 @@ define KernelPackage/qca-hyfi-bridge/install
 	$(INSTALL_DIR) $(1)/etc/init.d
 
 	$(INSTALL_BIN) ./files/hyfi-bridging.init $(1)/etc/init.d/hyfi-bridging
+	$(INSTALL_BIN) ./files/easymesh_kernel.init $(1)/etc/init.d/easymesh_kernel
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/hyfi-bridging.ko $(1)/$(EXTRA_ADDR)/
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/hyfi-bridging.ko $(TOPDIR)/bin/targets/$(TARGET_VARIANT)/modules/
 endef
