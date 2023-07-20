@@ -157,7 +157,7 @@ start() {
 			echo 1 > /sys/class/net/br-lan/bridge/multicast_query_use_ifaddr
 		fi
 		uci set mcsd.config.Enable=1
-		uci commit
+		uci commit mcsd
 		/etc/init.d/mcsd restart
 	fi
 
