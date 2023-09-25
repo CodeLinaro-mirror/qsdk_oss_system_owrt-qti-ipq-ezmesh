@@ -4,7 +4,7 @@ include $(INCLUDE_DIR)/kernel.mk
 PKG_NAME:=qca-hyfi-bridge
 PKG_RELEASE:=1
 
-ifeq ($(VARIANT),perf)
+ifeq ($(TARGET_VARIANT),perf)
   COMPILE_MODE :=perf
 else
   COMPILE_MODE :=debug
